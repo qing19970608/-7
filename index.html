@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>斗罗大陆2·绝世唐门 · 终极养成版(极致力)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0a1a24;
+      font-family: 'Segoe UI', 'Noto Serif SC', '楷体', 'KaiTi', '华文楷体', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 0.5rem;
+      background-image: radial-gradient(circle at 30% 20%, #1e4b5e, #04121c);
+    }
+    .game-container {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(10, 25, 38, 0.94);
+      backdrop-filter: blur(20px);
+      border: 2px solid #b89b5b;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 0 2px rgba(210,180,100,0.3);
+      border-radius: 2rem;
+      padding: 1.2rem 1rem;
+      color: #efe6d7;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #f7e5b3;
+      text-shadow: 0 0 10px #b67e2e;
+      margin-bottom: 0.2rem;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #c9ad7a;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px dashed #7a6a4b;
+      padding-bottom: 0.3rem;
+    }
+    .section-title {
+      font-weight: bold;
+      color: #e6c384;
+      margin: 0.6rem 0 0.3rem;
+      font-size: 0.9rem;
+      border-left: 4px solid #c99a2e;
+      padding-left: 0.5rem;
+      background: linear-gradient(to right, rgba(180,130,40,0.2), transparent);
+    }
+    .panel {
+      background: rgba(0,0,0,0.4);
+      border-radius: 0.9rem;
+      padding: 0.7rem;
+      margin-bottom: 0.3rem;
+      border: 1px solid #5e4e32;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .input-row label {
+      font-weight: 600;
+      color: #ddc7a2;
+      min-width: 45px;
+      font-size: 0.8rem;
+    }
+    input,
+    select {
+      background: #1e2f3c;
+      border: 1px solid #aa8b5e;
+      border-radius: 2rem;
+      padding: 0.35rem 0.7rem;
+      color: #f5e7cf;
+      font-size: 0.8rem;
+      outline: none;
+      flex: 1;
+      background: rgba(20,35,45,0.9);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+    }
+    .stat-item {
+      background: #13242e;
+      padding: 0.25rem 0.4rem;
+      border-radius: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .stat-val {
+      color: #f3cd81;
+      font-weight: 700;
+    }
+    .extreme-badge {
+      background: #b8862c;
+      color: #fff;
+      border-radius: 0.3rem;
+      padding: 0 0.3rem;
+      font-size: 0.6rem;
+      margin-left: 0.2rem;
+    }
+    button {
+      background: linear-gradient(180deg, #e2bc6a 0%, #b47d2c 100%);
+      border: 1px solid #f9e08c;
+      color: #0b1a21;
+      font-weight: bold;
+      font-size: 0.7rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 1.5rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 3px 0 #5c3b14;
+      cursor: pointer;
+      transition: 0.1s;
+      margin: 0.08rem;
+    }
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #4b2e0e;
+    }
+    button.safe-btn {
+      background: linear-gradient(180deg, #6ba368 0%, #2d5a2c 100%);
+      border-color: #a3d8a0;
+    }
+    button.danger-btn {
+      background: linear-gradient(180deg, #c96b6b 0%, #7a2e2e 100%);
+      border-color: #e0a0a0;
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem;
+    }
+    .map-btn {
+      background: #1e3a44;
+      border: 1px solid #8b7a5c;
+      color: #e6d5b3;
+      padding: 0.35rem;
+      border-radius: 0.5rem;
+      font-size: 0.6rem;
+      box-shadow: none;
+      text-align: left;
+    }
+    .map-btn.safe {
+      border-color: #5a8f5a;
+      color: #b8e0b8;
+    }
+    .map-btn.high-risk {
+      border-color: #b33;
+      color: #fcc;
+    }
+    .log-box {
+      background: #0d1a1f;
+      border-radius: 0.6rem;
+      padding: 0.4rem;
+      height: 100px;
+      overflow-y: auto;
+      font-size: 0.6rem;
+      color: #bda87c;
+      border: 1px solid #4e4a36;
+      margin-top: 0.3rem;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+      margin: 0.25rem 0;
+    }
+    .cp-lock {
+      color: #e6b863;
+      font-weight: 600;
+      font-size: 0.6rem;
+      text-align: center;
+      margin-top: 0.3rem;
+    }
+    .badge {
+      background: #3e5a2e;
+      border-radius: 1rem;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.6rem;
+      color: #d4e6b5;
+    }
+    .refresh-panel {
+      background: #1a2a30;
+      border-radius: 0.9rem;
+      padding: 0.5rem;
+      margin: 0.4rem 0;
+      border: 1px dashed #aa8b5e;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container" id="app">
+    <h1>⚔️ 绝世唐门 · 极致力养成</h1>
+    <div class="subtitle">🔒 原著CP锁死 | 6岁起步·5倍慢龄 | 极致武魂扩充 | 魂骨·据点·赛事</div>
+
+    <!-- 创建区域 -->
+    <div id="createSection">
+      <div class="panel">
+        <div class="input-row">
+          <label>📜 姓名</label>
+          <input type="text" id="playerName" placeholder="输入魂师姓名" value="林辰">
+        </div>
+        <div class="input-row">
+          <label>⚤ 性别</label>
+          <select id="playerGender">
+            <option value="男" selected>男</option>
+            <option value="女">女</option>
+          </select>
+        </div>
+        <div class="refresh-panel" id="previewPanel">
+          <div style="font-weight:bold;color:#e6c384;">🔮 开局预览 (无限刷新·含极致武魂)</div>
+          <div class="stat-grid" id="previewStats"></div>
+          <button onclick="refreshPreview()" style="width:100%; margin-top:0.3rem;">🔄 刷新武魂&属性</button>
+        </div>
+        <button onclick="startGame()" style="width:100%; margin-top:0.4rem;">🌟 锁定面板 · 进入斗罗世界</button>
+      </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="gameSection" style="display:none;">
+      <div class="section-title">📋 魂师面板 <span class="badge" id="ageBadge">年龄:6</span></div>
+      <div class="panel"><div class="stat-grid" id="statPanel"></div></div>
+
+      <div class="section-title">🛡️ 位置 & 安全</div>
+      <div class="panel">
+        <span id="currentLocDisplay" style="font-weight:bold;color:#f3cd81;">史莱克学院</span>
+        <span id="safeStatusDisplay" style="margin-left:0.6rem;color:#6ba368;">【安全区域】</span>
+      </div>
+
+      <div class="section-title">🗺️ 开放世界</div>
+      <div class="panel"><div class="map-grid" id="mapGrid"></div></div>
+
+      <div class="section-title">⚡ 修炼冒险</div>
+      <div class="panel">
+        <div class="action-row">
+          <button onclick="train()">🧘 修炼</button>
+          <button onclick="meditate()">🌀 冥想</button>
+          <button onclick="physicalTrain()">💪 体能</button>
+          <button onclick="huntSoulBeast()">🐺 猎魂</button>
+        </div>
+        <div class="action-row">
+          <button class="danger-btn" onclick="extremeNorthHunt()">❄️ 极北跨级</button>
+          <button onclick="attackEvilBase()">💀 攻打据点</button>
+          <button onclick="gatherMaterials()">⛏️ 采集</button>
+        </div>
+      </div>
+
+      <div class="section-title">🏆 魂师大赛(智能判定)</div>
+      <div class="panel">
+        <div class="action-row">
+          <button onclick="enterTournament('新生赛')">🎓 新生赛</button>
+          <button onclick="enterTournament('精英大赛')">🌍 精英赛</button>
+          <button onclick="enterTournament('交流赛')">🌐 交流赛</button>
+          <button onclick="enterTournament('排位赛')">⚔️ 排位赛</button>
+        </div>
+      </div>
+
+      <div class="section-title">💖 海神缘(18岁解锁·慢龄需耐心)</div>
+      <div class="panel">
+        <button id="seaGodBtn" onclick="participateSeaGod()" disabled>🌊 参加海神缘 (需18岁)</button>
+      </div>
+
+      <div class="section-title">🦴 魂骨系统</div>
+      <div class="panel">
+        <span id="soulBoneDisplay" style="font-size:0.75rem;">未装备魂骨</span>
+        <button onclick="equipSoulBone()" style="margin-left:0.4rem;">🧩 装备魂骨</button>
+      </div>
+
+      <div class="section-title">💾 存档</div>
+      <div class="panel">
+        <button class="safe-btn" onclick="saveGame()">📥 存档</button>
+        <button onclick="loadGame()">📤 读档</button>
+      </div>
+
+      <div class="log-box" id="logBox"></div>
+      <div class="cp-lock">🛡️ 霍雨浩×唐舞桐 | 贝贝×唐雅 | 徐三石×江楠楠 永恒锁死</div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 核心数据 ====================
+    const player = {
+      name: '', gender: '男', age: 6,
+      innateSoulPower: 5, martialSoul: '', soulQuality: '',
+      soulPowerLevel: 1, soulPowerExp: 0, expToNext: 100,
+      spiritPower: 6, physique: 6, talent: '',
+      soulRings: [], soulSpirits: [], soulDevices: [],
+      inventory: ['疗伤药x2'], materials: { ore: 0, herb: 0, rare: 0 },
+      currentLocation: '史莱克学院',
+      tournamentWins: 0, seaGodParticipated: false,
+      soulBones: [], equippedBone: null,
+      growthPoints: 0,
+    };
+
+    let previewData = {
+      innateSoulPower: 5, martialSoul: '青焰刀', soulQuality: '精良',
+      spiritPower: 6, physique: 6, talent: '精神力强'
+    };
+
+    const SAFE_ZONES = ['史莱克学院', '史莱克城', '海神湖', '海神湖畔', '全大陆赛会场'];
+
+    // ==================== 极致武魂扩充池 ====================
+    const MARTIAL_POOL = [
+      // 普通/精良
+      { name: "青焰刀", quality: "精良", type: "器武魂" },
+      { name: "金刚熊", quality: "精良", type: "兽武魂" },
+      { name: "风灵鸟", quality: "普通", type: "兽武魂" },
+      { name: "玄水藤", quality: "普通", type: "器武魂" },
+      { name: "暗影针", quality: "精良", type: "器武魂" },
+      { name: "大地之熊", quality: "精良", type: "兽武魂" },
+      // 稀有
+      { name: "赤炎狮", quality: "稀有", type: "兽武魂" },
+      { name: "冰霜长矛", quality: "稀有", type: "器武魂" },
+      { name: "银月狼", quality: "稀有", type: "兽武魂" },
+      { name: "幻蝶", quality: "稀有", type: "兽武魂" },
+      { name: "幽冥灵猫", quality: "稀有", type: "兽武魂" },
+      { name: "曜日盾", quality: "稀有", type: "器武魂" },
+      // 极品
+      { name: "雷纹剑", quality: "极品", type: "器武魂" },
+      { name: "极光隼", quality: "极品", type: "兽武魂" },
+      { name: "圣光权杖", quality: "极品", type: "器武魂" },
+      // 变异·稀有
+      { name: "星辰书卷", quality: "变异·稀有", type: "器武魂" },
+      { name: "血纹藤", quality: "变异·精良", type: "器武魂" },
+      // ======== 极致属性武魂（新增大量） ========
+      { name: "冰晶凤凰(虚影)", quality: "极致·冰", type: "兽武魂" },
+      { name: "极冰之刃", quality: "极致·冰", type: "器武魂" },
+      { name: "永冻之枪", quality: "极致·冰", type: "器武魂" },
+      { name: "焚天凤凰", quality: "极致·火", type: "兽武魂" },
+      { name: "烈焰君王", quality: "极致·火", type: "兽武魂" },
+      { name: "熔岩巨锤", quality: "极致·火", type: "器武魂" },
+      { name: "风暴之眼", quality: "极致·风", type: "器武魂" },
+      { name: "裂风龙鹰", quality: "极致·风", type: "兽武魂" },
+      { name: "大地之心", quality: "极致·土", type: "器武魂" },
+      { name: "山岳巨猿", quality: "极致·土", type: "兽武魂" },
+      { name: "雷霆战斧", quality: "极致·雷", type: "器武魂" },
+      { name: "雷狱龙", quality: "极致·雷", type: "兽武魂" },
+      { name: "暗夜君主", quality: "极致·暗", type: "兽武魂" },
+      { name: "阴影之镰", quality: "极致·暗", type: "器武魂" },
+      { name: "光明圣剑", quality: "极致·光", type: "器武魂" },
+      { name: "圣光独角兽", quality: "极致·光", type: "兽武魂" },
+      { name: "空间裂隙", quality: "极致·空间", type: "器武魂" },
+      { name: "时间沙漏", quality: "极致·时间", type: "器武魂" },
+    ];
+
+    const TALENTS = ["精神力强","魂力精纯","亲和魂兽","适配魂导师","强韧体魄","敏锐感知","元素共鸣","快速恢复"];
+    const LOCATIONS = [
+      { name: "史莱克学院", risk: "安全", safe: true, desc: "大陆第一魂师圣地" },
+      { name: "海神湖", risk: "安全", safe: true, desc: "湖心岛·海神缘场地" },
+      { name: "史莱克城", risk: "安全", safe: true, desc: "主城区·内城防御区" },
+      { name: "星罗帝国荒野", risk: "普通", safe: false, desc: "低级魂兽出没" },
+      { name: "天魂帝国边境", risk: "普通", safe: false, desc: "战乱区边缘" },
+      { name: "日月帝国魂导城", risk: "普通", safe: false, desc: "魂导器科研中心" },
+      { name: "极北之地", risk: "危险", safe: false, desc: "冰系魂兽·跨级吸环" },
+      { name: "落日森林", risk: "危险", safe: false, desc: "万年魂兽·魂骨掉落" },
+      { name: "圣灵教潜伏区", risk: "高危", safe: false, desc: "邪魂师据点·可攻打" },
+      { name: "全大陆赛会场", risk: "特殊", safe: true, desc: "限时赛事区域" },
+    ];
+
+    function rand(min, max) { return Math.floor(Math.random()*(max-min+1))+min; }
+    function pick(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+    function isSafeZone(loc) { return SAFE_ZONES.some(z => loc.includes(z)); }
+
+    function addLog(msg) {
+      const log = document.getElementById('logBox');
+      const time = new Date().toLocaleTimeString('zh-CN', {hour12: false});
+      log.innerHTML = `<div><span style="color:#aaa;">[${time}]</span> ${msg}</div>` + log.innerHTML;
+      if (log.children.length > 60) log.removeChild(log.lastChild);
+    }
+
+    function updateUI() {
+      document.getElementById('ageBadge').textContent = `年龄:${player.age}`;
+      document.getElementById('currentLocDisplay').textContent = player.currentLocation;
+      const safeStatus = document.getElementById('safeStatusDisplay');
+      if (isSafeZone(player.currentLocation)) {
+        safeStatus.textContent = '【安全区域·绝对庇护】';
+        safeStatus.style.color = '#6ba368';
+      } else {
+        safeStatus.textContent = '【野外·可能遇袭】';
+        safeStatus.style.color = '#c96b6b';
+      }
+      const extremeTag = player.soulQuality.includes('极致') ? '<span class="extreme-badge">极致</span>' : '';
+      const panel = document.getElementById('statPanel');
+      panel.innerHTML = `
+        <div class="stat-item"><span>👤</span><span class="stat-val">${player.name}</span></div>
+        <div class="stat-item"><span>⚤</span><span class="stat-val">${player.gender}</span></div>
+        <div class="stat-item"><span>⚔️武魂</span><span class="stat-val">${player.martialSoul}${extremeTag}</span></div>
+        <div class="stat-item"><span>🏷️品级</span><span class="stat-val">${player.soulQuality}</span></div>
+        <div class="stat-item"><span>🌀等级</span><span class="stat-val">${getRank()}(${player.soulPowerLevel}级)</span></div>
+        <div class="stat-item"><span>✨经验</span><span class="stat-val">${player.soulPowerExp}/${player.expToNext}</span></div>
+        <div class="stat-item"><span>🧠精神</span><span class="stat-val">${player.spiritPower}</span></div>
+        <div class="stat-item"><span>💪体质</span><span class="stat-val">${player.physique}</span></div>
+        <div class="stat-item"><span>🌟天赋</span><span class="stat-val">${player.talent}</span></div>
+        <div class="stat-item"><span>💍魂环</span><span class="stat-val">${player.soulRings.length}个</span></div>
+        <div class="stat-item"><span>🦴魂骨</span><span class="stat-val">${player.equippedBone||'无'}</span></div>
+        <div class="stat-item"><span>📦材料</span><span class="stat-val">矿${player.materials.ore}草${player.materials.herb}稀${player.materials.rare}</span></div>
+      `;
+      const seaBtn = document.getElementById('seaGodBtn');
+      if (player.age >= 18 && !player.seaGodParticipated) {
+        seaBtn.disabled = false;
+        seaBtn.textContent = '🌊 参加海神缘 (已解锁)';
+      } else if (player.seaGodParticipated) {
+        seaBtn.disabled = true;
+        seaBtn.textContent = '🌊 已参加';
+      } else {
+        seaBtn.disabled = true;
+        seaBtn.textContent = `🌊 需18岁 (当前${player.age})`;
+      }
+      document.getElementById('soulBoneDisplay').textContent = player.equippedBone ? `已装备: ${player.equippedBone}` : '未装备魂骨';
+    }
+
+    function getRank() {
+      const lv = player.soulPowerLevel;
+      if (lv>=100) return '神级';
+      if (lv>=90) return '封号斗罗';
+      if (lv>=80) return '魂斗罗';
+      if (lv>=70) return '魂圣';
+      if (lv>=60) return '魂帝';
+      if (lv>=50) return '魂王';
+      if (lv>=40) return '魂宗';
+      if (lv>=30) return '魂尊';
+      if (lv>=20) return '大魂师';
+      if (lv>=10) return '魂师';
+      return '魂士';
+    }
+
+    // 年龄成长值阈值：2500（原500的5倍）
+    const AGE_THRESHOLD = 2500;
+
+    function gainExp(amount) {
+      player.soulPowerExp += amount;
+      player.growthPoints += amount;
+      while (player.growthPoints >= AGE_THRESHOLD) {
+        player.growthPoints -= AGE_THRESHOLD;
+        player.age++;
+        addLog(`🎂 成长了一年！当前年龄: ${player.age}岁`);
+        if (player.age === 12) addLog(`📖 你已12岁，可参加史莱克学院考核！`);
+        if (player.age === 18) addLog(`💖 你已18岁，海神缘相亲大会解锁！`);
+      }
+      addLog(`📈 获得魂力经验 +${amount}`);
+      while (player.soulPowerExp >= player.expToNext && player.soulPowerLevel < 100) {
+        player.soulPowerExp -= player.expToNext;
+        player.soulPowerLevel++;
+        player.expToNext = 100 + player.soulPowerLevel * 25;
+        addLog(`🎉 突破！魂力等级提升至 ${player.soulPowerLevel} 级 (${getRank()})`);
+        if (player.soulPowerLevel % 10 === 0) addLog(`💡 已到瓶颈，需吸收魂环！`);
+      }
+      updateUI();
+    }
+
+    function calculateCombatPower() {
+      let power = player.soulPowerLevel * 10 + player.spiritPower * 3 + player.physique * 3;
+      player.soulRings.forEach(r => {
+        if (r.age.includes('十万')) power += 50;
+        else if (r.age.includes('万年')) power += 20;
+        else power += 8;
+      });
+      if (player.equippedBone) power += 30;
+      power += player.soulDevices.length * 15;
+      if (player.soulQuality.includes('极致')) power += 40;
+      return power;
+    }
+
+    function travelTo(loc) {
+      player.currentLocation = loc.name;
+      addLog(`🚶 前往【${loc.name}】`);
+      if (!isSafeZone(loc.name)) {
+        const r = Math.random();
+        if (loc.risk === '高危' && r < 0.5) encounterDanger();
+        else if (loc.risk === '危险' && r < 0.3) encounterBeast();
+        else if (loc.risk === '普通' && r < 0.15) encounterBeast();
+      }
+      renderMap();
+      updateUI();
+    }
+
+    function encounterDanger() {
+      if (isSafeZone(player.currentLocation)) return;
+      addLog(`⚠️ 遭遇邪魂师袭击！`);
+      player.physique = Math.max(1, player.physique - rand(1,3));
+      gainExp(rand(15,30));
+    }
+    function encounterBeast() {
+      if (isSafeZone(player.currentLocation)) return;
+      addLog(`🐗 遭遇魂兽！击退成功。`);
+      gainExp(rand(10,25));
+      if ((player.currentLocation.includes('落日') || player.currentLocation.includes('极北')) && Math.random() < 0.15) {
+        dropSoulBone();
+      }
+    }
+
+    function dropSoulBone() {
+      const bones = ['万年左臂骨','万年右腿骨','万年头骨','万年躯干骨','十万年精神头骨'];
+      const bone = pick(bones);
+      player.soulBones.push(bone);
+      addLog(`🦴 惊喜！魂兽掉落魂骨：【${bone}】！`);
+    }
+
+    function equipSoulBone() {
+      if (player.soulBones.length === 0) { addLog(`❌ 背包中没有魂骨。`); return; }
+      const bone = player.soulBones.pop();
+      player.equippedBone = bone;
+      player.spiritPower += 5;
+      player.physique += 5;
+      addLog(`🧩 成功吸收魂骨：【${bone}】！属性大幅提升。`);
+      updateUI();
+    }
+
+    function renderMap() {
+      const grid = document.getElementById('mapGrid');
+      grid.innerHTML = '';
+      LOCATIONS.forEach(loc => {
+        const btn = document.createElement('button');
+        btn.className = 'map-btn';
+        if (loc.safe) btn.classList.add('safe');
+        if (loc.risk==='高危') btn.classList.add('high-risk');
+        btn.textContent = `${loc.name} ${loc.safe?'🛡️':''}`;
+        btn.onclick = () => travelTo(loc);
+        grid.appendChild(btn);
+      });
+    }
+
+    function train() { addLog(`🧘 静坐修炼...`); gainExp(rand(20,45)+Math.floor(player.spiritPower/5)); }
+    function meditate() { player.spiritPower += rand(1,2); addLog(`🌀 精神力提升至 ${player.spiritPower}`); updateUI(); }
+    function physicalTrain() { player.physique += rand(1,2); addLog(`💪 体质提升至 ${player.physique}`); updateUI(); }
+
+    function huntSoulBeast() {
+      if (player.soulPowerLevel < 10) { addLog(`❌ 魂力不足10级。`); return; }
+      const ringCount = Math.floor(player.soulPowerLevel / 10);
+      if (player.soulRings.length >= ringCount) { addLog(`❌ 魂环已满。`); return; }
+      const ages = ['百年','千年','万年'];
+      const age = ages[Math.min(player.soulRings.length, 2)];
+      if (Math.random()<0.75) {
+        player.soulRings.push({age, skill:`魂技·${age}环`});
+        addLog(`✅ 吸收${age}魂环！`);
+        gainExp(rand(30,55));
+        if (age==='万年' && Math.random()<0.2) dropSoulBone();
+      } else { addLog(`💔 吸收失败。`); player.physique = Math.max(1, player.physique-2); }
+      updateUI();
+    }
+
+    function extremeNorthHunt() {
+      if (player.currentLocation !== '极北之地') { addLog(`❌ 仅限极北之地！`); return; }
+      const age = pick(['十万年','二十万年','三十万年','凶兽级']);
+      let rate = 0.35 + (player.spiritPower/100);
+      if (player.talent.includes('冰') || player.soulQuality.includes('冰')) rate += 0.25;
+      if (player.soulQuality.includes('极致')) rate += 0.1;
+      if (Math.random() < rate) {
+        player.soulRings.push({age, skill:`极北·${age}魂技`});
+        addLog(`🎉 跨级吸收${age}魂环成功！`);
+        gainExp(rand(80,140));
+        if (Math.random()<0.3) dropSoulBone();
+      } else { addLog(`💔 跨级失败，魂力倒退。`); player.soulPowerLevel = Math.max(1, player.soulPowerLevel-1); }
+      updateUI();
+    }
+
+    function attackEvilBase() {
+      if (!player.currentLocation.includes('圣灵教')) { addLog(`❌ 需在圣灵教潜伏区。`); return; }
+      const enemyPower = rand(100, 250);
+      const myPower = calculateCombatPower();
+      addLog(`💀 攻打邪魂据点！敌方战力:${enemyPower} vs 我方:${myPower}`);
+      if (myPower > enemyPower) {
+        addLog(`✅ 胜利！掠夺大量资源。`);
+        player.materials.rare += rand(2,5);
+        player.inventory.push('邪魂师魂导材料');
+        gainExp(rand(40,80));
+      } else {
+        addLog(`❌ 战败！受伤并丢失部分物资。`);
+        player.physique = Math.max(1, player.physique-5);
+        player.inventory.pop();
+      }
+      updateUI();
+    }
+
+    function gatherMaterials() {
+      const loc = player.currentLocation;
+      let type = 'ore';
+      if (loc.includes('日月')) type = 'rare';
+      else if (loc.includes('极北')) type = 'rare';
+      else if (loc.includes('森林')) type = 'herb';
+      player.materials[type] = (player.materials[type]||0) + rand(1,3);
+      addLog(`⛏️ 采集：${type==='ore'?'矿石':type==='herb'?'草药':'稀有材料'} +${rand(1,3)}`);
+      updateUI();
+    }
+
+    function enterTournament(type) {
+      addLog(`🏆 参加【${type}】...`);
+      const myPower = calculateCombatPower();
+      const opponentPower = rand(80, 280);
+      if (myPower > opponentPower * 1.1) {
+        addLog(`🥇 胜利！高额奖励。`);
+        gainExp(rand(60,120));
+        player.inventory.push('赛事奖章');
+      } else if (myPower > opponentPower * 0.9) {
+        addLog(`🤝 平局！基础奖励。`);
+        gainExp(rand(20,40));
+      } else {
+        addLog(`😞 淘汰，无惩罚。`);
+      }
+      updateUI();
+    }
+
+    function participateSeaGod() {
+      if (player.age < 18 || player.seaGodParticipated) return;
+      player.seaGodParticipated = true;
+      addLog(`💖 参加海神缘！结识原创魂师伙伴。`);
+      player.spiritPower += 5;
+      gainExp(rand(40,70));
+      updateUI();
+    }
+
+    function saveGame() {
+      localStorage.setItem('doula2_extreme_save', JSON.stringify(player));
+      addLog(`💾 存档成功！`);
+    }
+    function loadGame() {
+      const saved = localStorage.getItem('doula2_extreme_save');
+      if (!saved) { addLog(`❌ 无存档。`); return; }
+      Object.assign(player, JSON.parse(saved));
+      addLog(`📤 读档成功！`);
+      updateUI();
+      renderMap();
+    }
+
+    function refreshPreview() {
+      previewData.innateSoulPower = rand(1,10);
+      const m = pick(MARTIAL_POOL);
+      previewData.martialSoul = m.name;
+      previewData.soulQuality = m.quality;
+      previewData.spiritPower = rand(4,10);
+      previewData.physique = rand(4,10);
+      previewData.talent = pick(TALENTS);
+      const extremeTag = previewData.soulQuality.includes('极致') ? '<span class="extreme-badge">极致</span>' : '';
+      const p = document.getElementById('previewStats');
+      p.innerHTML = `
+        <div class="stat-item"><span>🌀先天魂力</span><span class="stat-val">${previewData.innateSoulPower}级</span></div>
+        <div class="stat-item"><span>⚔️武魂</span><span class="stat-val">${previewData.martialSoul}${extremeTag}</span></div>
+        <div class="stat-item"><span>🏷️品级</span><span class="stat-val">${previewData.soulQuality}</span></div>
+        <div class="stat-item"><span>🧠精神</span><span class="stat-val">${previewData.spiritPower}</span></div>
+        <div class="stat-item"><span>💪体质</span><span class="stat-val">${previewData.physique}</span></div>
+        <div class="stat-item"><span>🌟天赋</span><span class="stat-val">${previewData.talent}</span></div>
+      `;
+    }
+
+    function startGame() {
+      const nameInput = document.getElementById('playerName').value.trim();
+      const gender = document.getElementById('playerGender').value;
+      if (!nameInput) { alert('请输入姓名'); return; }
+      player.name = nameInput;
+      player.gender = gender;
+      player.age = 6;
+      player.innateSoulPower = previewData.innateSoulPower;
+      player.martialSoul = previewData.martialSoul;
+      player.soulQuality = previewData.soulQuality;
+      player.spiritPower = previewData.spiritPower;
+      player.physique = previewData.physique;
+      player.talent = previewData.talent;
+      player.soulPowerLevel = player.innateSoulPower;
+      player.soulPowerExp = 0;
+      player.expToNext = 100 + player.soulPowerLevel * 20;
+      player.soulRings = [];
+      player.soulSpirits = [];
+      player.soulDevices = [];
+      player.inventory = ['疗伤药x2'];
+      player.materials = { ore: 0, herb: 0, rare: 0 };
+      player.currentLocation = '史莱克学院';
+      player.tournamentWins = 0;
+      player.seaGodParticipated = false;
+      player.soulBones = [];
+      player.equippedBone = null;
+      player.growthPoints = 0;
+
+      document.getElementById('createSection').style.display = 'none';
+      document.getElementById('gameSection').style.display = 'block';
+      updateUI();
+      renderMap();
+      addLog(`🌟 武魂觉醒！【${player.martialSoul}】| 先天魂力:${player.innateSoulPower}级 | 年龄:6岁(5倍慢龄)`);
+      addLog(`📍 史莱克学院【安全区域】成长值阈值:2500/岁`);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshPreview();
+      addLog('🔒 原著CP绝对锁死 | 5倍慢龄·极致武魂扩充·全功能就绪');
+    });
+  </script>
+</body>
+  </html>
